@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Milde | Contenido para Marcas Personales en Posadas</title>
+  <meta name="description" content="Filmmaking y edición de video para marcas personales en Posadas. Diferenciá tu marca con contenido que posiciona y atrae a tu cliente ideal." />
+  <meta property="og:title" content="Lucas Milde | Contenido para Marcas Personales" />
+  <meta property="og:description" content="Posadas es una ciudad cada vez más grande. Creemos contenido que acompañe ese crecimiento." />
+  <meta property="og:image" content="https://res.cloudinary.com/dmpobfmxn/image/upload/v1777600815/MSNR-14_evmbul.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- META PIXEL: pega aquí tu código de Meta Pixel -->
+  <!-- GOOGLE TAG: pega aquí tu Google Tag (GA4) -->
+  <!-- TIKTOK PIXEL: pega aquí tu TikTok Pixel -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --black:   #080808;
+      --surface: #111111;
+      --border:  #1e1e1e;
+      --red:     #D72323;
+      --red-glow:#ff3030;
+      --white:   #f0ede8;
+      --muted:   #888880;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background: linear-gradient(to bottom, rgba(8,8,8,.95) 0%, transparent 100%);
+      backdrop-filter: blur(4px);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 2px;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--red-glow); }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    /* PORTADA IMAGE */
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    /* dark overlay */
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(8,8,8,0.15) 0%,
+        rgba(8,8,8,0.55) 50%,
+        rgba(8,8,8,0.92) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 32px 24px 48px;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 32px; height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(52px, 11vw, 120px);
+      line-height: .92;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--red);
+      -webkit-text-stroke: 0px;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: rgba(240,237,232,0.75);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 2px;
+      transition: background .2s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--red-glow); transform: translateY(-2px); }
+    .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .hero-microcopy {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px; right: 28px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeInUp .8s 1.2s ease forwards;
+    }
+    .scroll-hint span { writing-mode: vertical-rl; }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollPulse 1.8s infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: .3; } 50% { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── BANDA SOCIAL PROOF ─────────────────────────── */
+    .band {
+      background: var(--red);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .band-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: ticker 18s linear infinite;
+    }
+    .band-item {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(255,255,255,.9);
+    }
+    .band-dot { color: rgba(255,255,255,.4); }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS SHARED ────────────────────────────── */
+    section { padding: 80px 24px; }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--red);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .max-w { max-width: 1100px; margin: 0 auto; }
+
+    /* ─── PROBLEMA ───────────────────────────────────── */
+    #problema {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .problema-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .problema-text p {
+      font-size: 17px;
+      color: rgba(240,237,232,0.72);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .problema-text p strong { color: var(--white); }
+    .pain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .pain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: rgba(240,237,232,0.7);
+    }
+    .pain-icon {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(215,35,35,0.15);
+      border: 1px solid rgba(215,35,35,0.4);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pain-icon svg { width: 11px; height: 11px; fill: var(--red); }
+    .profile-card {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .profile-card img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(20%);
+    }
+    .profile-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.6) 0%, transparent 50%);
+    }
+    .profile-card-label {
+      position: absolute;
+      bottom: 20px; left: 20px;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 2px;
+    }
+
+    /* ─── PROCESO ────────────────────────────────────── */
+    #proceso { background: var(--black); }
+    .proceso-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      margin-top: 48px;
+    }
+    .step {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .step:first-child { border-top: 1px solid var(--border); }
+    .step-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--red);
+      opacity: .18;
+      flex-shrink: 0;
+      width: 64px;
+      transition: opacity .3s;
+    }
+    .step:hover .step-num { opacity: .6; }
+    .step-body h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .step-body p {
+      font-size: 15px;
+      color: rgba(240,237,232,0.65);
+      line-height: 1.65;
+      max-width: 540px;
+    }
+
+    /* ─── PORTFOLIO ──────────────────────────────────── */
+    #portfolio {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .portfolio-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .portfolio-item {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--border);
+      cursor: pointer;
+    }
+    .portfolio-item video {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+    .portfolio-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8,8,8,0);
+      transition: background .3s;
+    }
+    .portfolio-item:hover::after { background: rgba(215,35,35,0.12); }
+    .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(8,8,8,0.6);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: border-color .2s, background .2s;
+    }
+    .portfolio-item:hover .play-btn {
+      border-color: var(--red);
+      background: rgba(215,35,35,0.4);
+    }
+    .play-btn svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+
+    /* ─── PROMESA ────────────────────────────────────── */
+    #promesa {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .promesa-inner { max-width: 700px; margin: 0 auto; }
+    .promesa-quote {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(32px, 5.5vw, 64px);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 32px 0;
+    }
+    .promesa-quote em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .promesa-body {
+      font-size: 16px;
+      color: rgba(240,237,232,0.65);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--white);
+    }
+    .stat-num span { color: var(--red); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
+    /* ─── SOBRE MÍ ───────────────────────────────────── */
+    #sobre-mi {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .sobre-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .sobre-img-wrap img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .sobre-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(215,35,35,0.25);
+      border-radius: 4px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .sobre-content .section-label { margin-bottom: 12px; }
+    .sobre-content h2 { margin-bottom: 28px; }
+    .sobre-content p {
+      font-size: 16px;
+      color: rgba(240,237,232,0.7);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .credential-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .credential-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(240,237,232,0.7);
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .cred-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* ─── CTA FINAL ──────────────────────────────────── */
+    #contacto {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 100px 24px;
+    }
+    .cta-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid rgba(215,35,35,0.4);
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+    #contacto h2 {
+      margin-bottom: 20px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #contacto h2 span { color: var(--red); }
+    .cta-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 20px 40px;
+      border-radius: 2px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-lg:hover {
+      background: var(--red-glow);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(215,35,35,0.35);
+    }
+    .btn-lg svg { width: 22px; height: 22px; }
+    .cta-note {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ─── DESKTOP BREAKPOINTS ────────────────────────── */
+    @media (min-width: 768px) {
+      nav { padding: 24px 48px; }
+      section { padding: 120px 48px; }
+      .hero-content { padding: 48px 48px 80px; }
+
+      .problema-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+      .profile-card img { height: 560px; }
+
+      .proceso-grid { gap: 0; }
+      .step { padding: 48px 0; }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .portfolio-item:first-child {
+        grid-column: span 2;
+      }
+      .portfolio-item video { height: 360px; }
+      .portfolio-item:first-child video { height: 480px; }
+
+      .sobre-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+
+      .stat-row { gap: 64px; }
+
+      footer {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 32px 48px;
+        text-align: left;
+      }
+
+      .cta-group { flex-direction: row; justify-content: center; align-items: center; }
+    }
+
+    @media (min-width: 1100px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-logo">Lucas <span>Milde</span></div>
+    <a
+      class="nav-cta"
+      href="https://wa.me/TUNUMERO?text=Hola%20Lucas%2C%20quiero%20mejorar%20mi%20contenido"
+      target="_blank"
+      rel="noopener"
+    >
+      <!-- reemplazar TUNUMERO por tu número de WhatsApp con código de país, ej: 5493764000000 -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12a11.9 11.9 0 0 0 1.64 6.07L0 24l6.11-1.6A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12a11.93 11.93 0 0 0-3.48-8.52zm-8.52 18.41a9.9 9.9 0 0 1-5.04-1.37l-.36-.21-3.73.98.99-3.62-.24-.38A9.88 9.88 0 0 1 2.1 12C2.1 6.53 6.53 2.1 12 2.1S21.9 6.53 21.9 12 17.47 21.89 12 21.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97s-.47-.15-.67.15-.77.97-.94 1.17-.35.22-.65.07a8.14 8.14 0 0 1-2.39-1.47 8.98 8.98 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.61s.3-.35.45-.52.2-.3.3-.5.05-.37-.02-.52-.67-1.61-.92-2.21c-.24-.58-.49-.5-.67-.51H7.5c-.2 0-.52.07-.79.37S5.7 8.7 5.7 9.97s1.01 2.68 1.15 2.87a10.12 10.12 0 0 0 4.28 3.77c.6.26 1.07.41 1.43.52a3.44 3.44 0 0 0 1.58.1c.48-.07 1.48-.6 1.69-1.19s.21-1.08.15-1.19-.27-.2-.57-.35z"/></svg>
+      Escribime
+    </a>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-media">
+      <!-- PORTADA: reemplazar src con tu imagen o video de portada -->
+      <img
+        src="https://res.cloudinary.com/dmpobfmxn/image/upload/v1777600815/MSNR-14_evmbul.jpg"
+        alt="Lucas Milde - Contenido para marcas personales en Posadas"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Posadas, Misiones</div>
+      <h1 class="hero-h1">
+        Tu marca<br/>
+        <em>merece</em><br/>
+        ser vista.
+      </h1>
+      <p class="hero-sub">
+        Posadas es una ciudad cada vez más grande.<br/>
+        Creemos contenido que acompañe ese crecimiento.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="btn-primary"
+          href="https://wa.me/TUNUMERO?text=Hola%20Lucas%2C%20quiero%20mejorar%20mi%20contenido"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12a11.9 11.9 0 0 0 1.64 6.07L0 24l6.11-1.6A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12a11.93 11.93 0 0 0-3.48-8.52zm-8.52 18.41a9.9 9.9 0 0 1-5.04-1.37l-.36-.21-3.73.98.99-3.62-.24-.38A9.88 9.88 0 0 1 2.1 12C2.1 6.53 6.53 2.1 12 2.1S21.9 6.53 21.9 12 17.47 21.89 12 21.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97s-.47-.15-.67.15-.77.97-.94 1.17-.35.22-.65.07a8.14 8.14 0 0 1-2.39-1.47 8.98 8.98 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.61s.3-.35.45-.52.2-.3.3-.5.05-.37-.02-.52-.67-1.61-.92-2.21c-.24-.58-.49-.5-.67-.51H7.5c-.2 0-.52.07-.79.37S5.7 8.7 5.7 9.97s1.01 2.68 1.15 2.87a10.12 10.12 0 0 0 4.28 3.77c.6.26 1.07.41 1.43.52a3.44 3.44 0 0 0 1.58.1c.48-.07 1.48-.6 1.69-1.19s.21-1.08.15-1.19-.27-.2-.57-.35z"/></svg>
+          Mandame un WhatsApp
+        </a>
+        <span class="hero-microcopy">Sin compromiso. Respondo en menos de 24h.</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── BANDA TICKER ─────────────────────────────────── -->
+  <div class="band">
+    <div class="band-track">
+      <!-- duplicated for infinite loop -->
+      <span class="band-item">+3 años diferenciando marcas</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Filmmaking &amp; edición profesional</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Posadas, Misiones</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Contenido que posiciona</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Marcas personales &amp; emprendedores</span>
+      <span class="band-item band-dot">✦</span>
+      <!-- repeat -->
+      <span class="band-item">+3 años diferenciando marcas</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Filmmaking &amp; edición profesional</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Posadas, Misiones</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Contenido que posiciona</span>
+      <span class="band-item band-dot">✦</span>
+      <span class="band-item">Marcas personales &amp; emprendedores</span>
+      <span class="band-item band-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ─── PROBLEMA ──────────────────────────────────────── -->
+  <section id="problema">
+    <div class="max-w problema-grid">
+      <div class="problema-text">
+        <div class="section-label">El problema</div>
+        <h2>Estás en redes.<br/>Pero nadie te ve.</h2>
+        <p>
+          Sabés que estar en redes sociales es crucial para no quedarte atrás.
+          <strong>Pero el tiempo no alcanza.</strong> Y cuando lográs publicar algo,
+          los resultados nunca son los que esperabas.
+        </p>
+        <p>
+          El perfil sigue tímido. Anónimo. Invisible dentro de un feed que no para de crecer.
+        </p>
+        <ul class="pain-list">
+          <li>
+            <span class="pain-icon">
+              <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
+            </span>
+            No tenés tiempo para crear contenido consistente
+          </li>
+          <li>
+            <span class="pain-icon">
+              <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
+            </span>
+            Lo que publicás no genera la tracción que necesitás
+          </li>
+          <li>
+            <span class="pain-icon">
+              <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
+            </span>
+            Tu competencia te está ganando en visibilidad
+          </li>
+          <li>
+            <span class="pain-icon">
+              <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
+            </span>
+            No sabés cómo expresarte de manera diferencial en cámara
+          </li>
+        </ul>
+      </div>
+
+      <div class="profile-card">
+        <!-- FOTO DE PERFIL PROFESIONAL -->
+        <img
+          src="https://res.cloudinary.com/dmpobfmxn/image/upload/v1777600657/MSNR-14_t6onez.jpg"
+          alt="Lucas Milde"
+          loading="lazy"
+        />
+        <span class="profile-card-label">Lucas Milde</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESO ───────────────────────────────────────── -->
+  <section id="proceso">
+    <div class="max-w">
+      <div class="section-label">Cómo trabajo</div>
+      <h2>El proceso<br/>diferenciador</h2>
+
+      <div class="proceso-grid">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Asesoría inicial</h3>
+            <p>
+              Antes de grabar nada, analizamos tu marca, tu objetivo y a quién querés llegar.
+              Definimos el tono, el mensaje y la estrategia de contenido específica para vos.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Producción en altísima calidad</h3>
+            <p>
+              Contenido curado y consistente, mayoritariamente videos. Con equipo profesional de
+              grabación y la capacitación necesaria para que te sientas cómodo frente a cámara.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Posicionamiento diferencial</h3>
+            <p>
+              Dejamos atrás el perfil tímido y anónimo. Tu contenido empieza a atraer a tu
+              cliente ideal y a repeler a quienes no son para vos — con intención y criterio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PORTFOLIO ─────────────────────────────────────── -->
+  <section id="portfolio">
+    <div class="max-w">
+      <div class="portfolio-header">
+        <div class="section-label">Trabajos</div>
+        <h2>Lo que<br/>hacemos</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- VIDEO 1 — Método Busquets -->
+        <div class="portfolio-item">
+          <video
+            src="https://www.dropbox.com/scl/fi/d25lhn987j9rsa7w6f1my/6.-M-todo-Busquets.mp4?rlkey=h552gnmj1ozm93do9t9hu177h&st=4vms7s6d&raw=1"
+            loop muted playsinline preload="metadata"
+            onclick="toggleVideo(this)"
+          ></video>
+          <div class="play-btn" onclick="toggleVideo(this.previousElementSibling)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <!-- VIDEO 2 — Mariano -->
+        <div class="portfolio-item">
+          <video
+            src="https://www.dropbox.com/scl/fi/4fvb5e7ha5ki0fnpz52v2/Mariano-9.mp4?rlkey=qy81c9gz5hhnv5u6svlqrtz2o&st=6zlvgdlx&raw=1"
+            loop muted playsinline preload="metadata"
+            onclick="toggleVideo(this)"
+          ></video>
+          <div class="play-btn" onclick="toggleVideo(this.previousElementSibling)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <!-- VIDEO 3 — Reel MAR2026 -->
+        <div class="portfolio-item">
+          <video
+            src="https://www.dropbox.com/scl/fi/mdj3k2u219t3nj3m4ytnu/Reel-1_MAR2026.mp4?rlkey=lvnpomimejeprza4nqbbaxek2&st=u0unh38l&raw=1"
+            loop muted playsinline preload="metadata"
+            onclick="toggleVideo(this)"
+          ></video>
+          <div class="play-btn" onclick="toggleVideo(this.previousElementSibling)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <!-- VIDEO 4 — Lucas -->
+        <div class="portfolio-item">
+          <video
+            src="https://www.dropbox.com/scl/fi/1yrhy4p5awq8w9634vrq5/video-lucas.mp4?rlkey=vkb3934cr2jmrw62hgl6xoo45&st=3rjfy1nf&raw=1"
+            loop muted playsinline preload="metadata"
+            onclick="toggleVideo(this)"
+          ></video>
+          <div class="play-btn" onclick="toggleVideo(this.previousElementSibling)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROMESA ───────────────────────────────────────── -->
+  <section id="promesa">
+    <div class="max-w promesa-inner">
+      <div class="section-label" style="justify-content:center;">La promesa</div>
+      <p class="promesa-quote">
+        De perfil anónimo<br/>a <em>referente</em><br/>de tu rubro.
+      </p>
+      <p class="promesa-body">
+        Con contenido diferencial vas a destacar, atraer a tu cliente ideal
+        y repeler a quienes no son para vos. Sin miedo. Sin timidez. Con identidad propia.
+      </p>
+      <a
+        class="btn-primary"
+        style="margin:0 auto; display:inline-flex;"
+        href="https://wa.me/TUNUMERO?text=Hola%20Lucas%2C%20quiero%20mejorar%20mi%20contenido"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12a11.9 11.9 0 0 0 1.64 6.07L0 24l6.11-1.6A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12a11.93 11.93 0 0 0-3.48-8.52zm-8.52 18.41a9.9 9.9 0 0 1-5.04-1.37l-.36-.21-3.73.98.99-3.62-.24-.38A9.88 9.88 0 0 1 2.1 12C2.1 6.53 6.53 2.1 12 2.1S21.9 6.53 21.9 12 17.47 21.89 12 21.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97s-.47-.15-.67.15-.77.97-.94 1.17-.35.22-.65.07a8.14 8.14 0 0 1-2.39-1.47 8.98 8.98 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.61s.3-.35.45-.52.2-.3.3-.5.05-.37-.02-.52-.67-1.61-.92-2.21c-.24-.58-.49-.5-.67-.51H7.5c-.2 0-.52.07-.79.37S5.7 8.7 5.7 9.97s1.01 2.68 1.15 2.87a10.12 10.12 0 0 0 4.28 3.77c.6.26 1.07.41 1.43.52a3.44 3.44 0 0 0 1.58.1c.48-.07 1.48-.6 1.69-1.19s.21-1.08.15-1.19-.27-.2-.57-.35z"/></svg>
+        Quiero ser el próximo
+      </a>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">3<span>+</span></div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Presupuestos disponibles</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Producción local</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SOBRE MÍ ──────────────────────────────────────── -->
+  <section id="sobre-mi">
+    <div class="max-w sobre-grid">
+      <div class="sobre-img-wrap">
+        <!-- FOTO PERFIL — reemplazar si tenés una diferente -->
+        <img
+          src="https://res.cloudinary.com/dmpobfmxn/image/upload/v1777600657/MSNR-14_t6onez.jpg"
+          alt="Lucas Milde - Filmmaker y editor"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="sobre-content">
+        <div class="section-label">Sobre mí</div>
+        <h2>Lucas<br/>Milde</h2>
+        <p>
+          Soy Licenciado en Artes Audiovisuales por La Plata. Durante más de 3 años trabajé para
+          Misionary, agencia de marketing de Posadas, donde entendí de cerca los desafíos reales
+          que enfrentan las marcas locales para comunicar bien.
+        </p>
+        <p>
+          Hoy trabajo de manera freelance ayudando a emprendimientos y marcas personales a encontrar
+          su diferencial y expresarlo con videos que realmente generan resultados.
+        </p>
+        <ul class="credential-list">
+          <li><span class="cred-dot"></span>Lic. en Artes Audiovisuales — UNLP</li>
+          <li><span class="cred-dot"></span>+3 años en Misionary — agencia de marketing</li>
+          <li><span class="cred-dot"></span>Filmmaker &amp; editor de video</li>
+          <li><span class="cred-dot"></span>Especialista en marcas personales — Posadas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA FINAL ─────────────────────────────────────── -->
+  <section id="contacto">
+    <div class="max-w" style="text-align:center;">
+      <span class="cta-tag">Próximos pasos</span>
+      <h2>¿Listo para dejar de<br/><span>ser invisible</span>?</h2>
+      <p class="cta-sub">
+        Contame tu problema. Definimos juntos el mejor presupuesto para empezar.
+      </p>
+      <div class="cta-group">
+        <a
+          class="btn-lg"
+          href="https://wa.me/TUNUMERO?text=Hola%20Lucas%2C%20quiero%20mejorar%20mi%20contenido"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12a11.9 11.9 0 0 0 1.64 6.07L0 24l6.11-1.6A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12a11.93 11.93 0 0 0-3.48-8.52zm-8.52 18.41a9.9 9.9 0 0 1-5.04-1.37l-.36-.21-3.73.98.99-3.62-.24-.38A9.88 9.88 0 0 1 2.1 12C2.1 6.53 6.53 2.1 12 2.1S21.9 6.53 21.9 12 17.47 21.89 12 21.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97s-.47-.15-.67.15-.77.97-.94 1.17-.35.22-.65.07a8.14 8.14 0 0 1-2.39-1.47 8.98 8.98 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.61s.3-.35.45-.52.2-.3.3-.5.05-.37-.02-.52-.67-1.61-.92-2.21c-.24-.58-.49-.5-.67-.51H7.5c-.2 0-.52.07-.79.37S5.7 8.7 5.7 9.97s1.01 2.68 1.15 2.87a10.12 10.12 0 0 0 4.28 3.77c.6.26 1.07.41 1.43.52a3.44 3.44 0 0 0 1.58.1c.48-.07 1.48-.6 1.69-1.19s.21-1.08.15-1.19-.27-.2-.57-.35z"/></svg>
+          Mandame un WhatsApp
+        </a>
+        <span class="cta-note">Sin compromiso. Respondo en menos de 24h.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">Lucas <span>Milde</span></div>
+    <p class="footer-copy">© 2025 Lucas Milde · Posadas, Misiones · Todos los derechos reservados</p>
+  </footer>
+
+  <!-- ─── JS ───────────────────────────────────────────── -->
+  <script>
+    // Play/pause videos on click
+    function toggleVideo(video) {
+      if (video.paused) {
+        video.play();
+        video.nextElementSibling && (video.nextElementSibling.style.opacity = '0');
+      } else {
+        video.pause();
+        video.nextElementSibling && (video.nextElementSibling.style.opacity = '1');
+      }
+    }
+
+    // Intersection Observer — animate sections in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('section > .max-w, .step, .portfolio-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity .65s ease, transform .65s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
